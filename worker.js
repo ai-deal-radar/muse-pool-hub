@@ -1,4 +1,4 @@
-// Muse 邀请码 18 池一键投递 · Cloudflare Workers
+// Muse 邀请码 19 池一键投递 · Cloudflare Workers
 // 8 个开放池并发自动提交，失败自动转入原站队列，顶部实时计数。
 
 const UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36";
@@ -31,6 +31,7 @@ const MANUAL_POOLS = [
   { id: "museinvite_site", name: "MuseInvite.site", tier: "第二梯队 · 英文原站校验", url: "https://museinvite.site/en", note: "原站提交，遇验证点一下即可" },
   { id: "inviterelays", name: "InviteRelays 接力池", tier: "第二梯队 · 中文接力站", url: "https://inviterelays.com/zh/muse-invite-code", note: "中文接力池，原站提交" },
   { id: "muse_codes", name: "Muse Codes 共享池", tier: "第三梯队 · 原站安全校验", url: "https://muse-codes.pages.dev/", note: "原站提交，遇验证点一下即可" },
+  { id: "invite_codes_czh", name: "Invite-Codes 三分类池", tier: "第三梯队 · 状态分类/过期下架（新站）", url: "https://invite-codes.caozuohua99.workers.dev/", note: "新站起步，原站 Turnstile 校验后提交" },
 ];
 
 function safeJson(text) {
@@ -234,7 +235,7 @@ const HTML = `<!doctype html>
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
-<title>Muse 邀请码 · 18 池一键投递</title>
+<title>Muse 邀请码 · 19 池一键投递 | @AI羊毛雷达 原创</title>
 <style>
   :root {
     --bg: #0b0d12; --card: #141821; --border: #242b3b; --text: #eef2ff;
@@ -309,9 +310,12 @@ const HTML = `<!doctype html>
 <body>
 <div class="wrap">
   <div class="hero">
-    <span class="badge">Meta Muse · 310 亿永久额度</span>
-    <h1>Muse 邀请码 · 18 池一键投递</h1>
-    <div class="sub">输入 6 位邀请码，先自动提交 8 个开放池；其余 10 个按顺序点开粘贴就行。</div>
+    <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:8px;">
+      <span class="badge" style="margin-bottom:0;">Meta Muse · 310 亿永久额度</span>
+      <span class="badge" style="margin-bottom:0;background:rgba(249,115,22,.16);color:#fdba74;border-color:rgba(249,115,22,.42);font-weight:700;">📡 原创作者：@AI羊毛雷达（全网同名）</span>
+    </div>
+    <h1>Muse 邀请码 · 19 池一键投递</h1>
+    <div class="sub">输入 6 位邀请码，先自动提交 8 个开放池；其余 11 个按顺序点开粘贴就行。</div>
   </div>
 
   <div class="bar">
@@ -327,7 +331,7 @@ const HTML = `<!doctype html>
         <span class="c-man" id="cntMan">👆 已手动打开：0</span>
         <span class="c-wait" id="cntLeft">⏳ 待手动：10</span>
       </div>
-      <span id="cntTotal" style="color:#94a3b8;font-weight:600">总进度 0 / 18</span>
+      <span id="cntTotal" style="color:#94a3b8;font-weight:600">总进度 0 / 19</span>
     </div>
     <div class="track"><div id="progFill" class="fill"></div></div>
     <div id="msg" class="msg"></div>
@@ -347,7 +351,7 @@ const HTML = `<!doctype html>
   </div>
   <div id="manualGrid" class="grid"></div>
 
-  <div class="footer-tip">纯前端小工具 · 不存账号密码 · 提交状态以各站实际返回为准</div>
+  <div class="footer-tip">原创制作：@AI羊毛雷达（抖音 / B站 / 小红书全网同名） · 纯前端开源小工具 · 不存账号密码 · 提交状态以各站实际返回为准</div>
 </div>
 
 <script>
