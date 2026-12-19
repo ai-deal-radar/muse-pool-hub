@@ -1,5 +1,7 @@
 # Meta Muse 分享码一键提交小工具（muse-pool-hub）
 
+> **状态**：在线服务正常运行中（`2026-12-19` 复核可用） ｜ 更多每日 AI 福利手册见 👉 **[ai-deal-radar/daily-manuals](https://github.com/ai-deal-radar/daily-manuals)**
+
 给刚上手 **Meta Muse**、发现新号免费额度不够用的朋友做的一个免费小网页。  
 把海外常用的 **18 个公开互助板**收在了一页里，不用自己一个个翻英文网站手动复制粘贴了。
 
@@ -41,3 +43,9 @@ npm i -g wrangler
 wrangler login
 wrangler deploy
 ```
+---
+
+## 关于 Issues 区的说明
+
+- 本仓库当前 **Issues 中绝大多数为全球用户自发张贴的 Meta Muse 6 位分享码互助帖**，**并非未修复的 Bug 积压**。
+- 我们保留这些帖子以便大家互助；如果你遇到**工具本身打不开或报错**，请在 Issue 标题开头注明 `[Bug]`，我们会优先处理。
